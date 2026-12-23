@@ -1,0 +1,28 @@
+{
+  "format": 2,
+  "id": "rac2-xp",
+  "name": "RAC2 XP",
+  "version": "0.1.0",
+  "author": "glawks",
+  "description": "Going Commando: a kill's weapon XP is shared by the damage each weapon did, so finishing an enemy with the wrench no longer loses it, and tougher enemies give more XP than ones you can one-shot.",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/glawks/RAC2-XP",
+  "api": "1.34",
+  "multiplayer": "gameplay",
+  "games": { "rac2": ["ntsc", "pal", "ntsc2"] },
+  "hooks": ["rac2.combat.get_hit", "rac2.moby.record_death"],
+  "settings": [
+    { "key": "share_by_damage", "name": "Share XP by damage", "type": "bool", "default": true,
+      "description": "Every weapon that hurt an enemy gets its part of the XP. Off: the last hit gets it all, as in the original game." },
+    { "key": "wrench_share_to_guns", "name": "Wrench's share goes to your guns", "type": "bool", "default": true,
+      "description": "The part done by the wrench, or by anything else that cannot level up, goes to the guns that helped. Off: that part is lost." },
+    { "key": "health_scaling", "name": "Scale XP by enemy health (%)", "type": "int", "default": 100, "min": 0, "max": 100,
+      "description": "100: XP follows an enemy's full health. 0: each enemy keeps the original game's XP. A level's total stays close to the original's." },
+    { "key": "min_multiplier", "name": "Least XP multiplier", "type": "float", "default": 0.25, "min": 0.1, "max": 1.0, "step": 0.05,
+      "description": "The weakest enemies never give less than this times their original XP. 1.0: no enemy gives less than in the original game." },
+    { "key": "max_multiplier", "name": "Most XP multiplier", "type": "float", "default": 4.0, "min": 1.0, "max": 10.0, "step": 0.5,
+      "description": "The toughest enemies never give more than this times their original XP." },
+    { "key": "trace", "name": "Log every kill", "type": "bool", "default": false,
+      "description": "Writes each kill's damage and XP per weapon to the game's log, for bug reports and tuning." }
+  ]
+}
